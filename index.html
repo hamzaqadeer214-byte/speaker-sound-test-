@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete phone speaker sound test guide. Test left channel, right channel, stereo balance, bass and treble response on any phone, laptop or Bluetooth speaker. Free online tool — no app needed.">
+<meta name="keywords" content="phone speaker sound test, speaker test online, left right speaker test, stereo speaker test, speaker frequency test, fix my speaker sound test">
+<title>Phone Speaker Sound Test Guide — Test Left, Right, Stereo & Frequency Response</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Epilogue:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080a0c;
+  --black2: #0d1014;
+  --green: #00ff87;
+  --green2: #00cc6a;
+  --green-dim: rgba(0,255,135,0.08);
+  --green-border: rgba(0,255,135,0.2);
+  --white: #e8edf2;
+  --muted: #5a6472;
+  --muted2: #8a95a0;
+  --border: rgba(255,255,255,0.06);
+  --card: rgba(255,255,255,0.03);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Epilogue', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* GRID LINES BACKGROUND */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,135,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,135,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,10,12,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-brand {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: var(--green);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+}
+.nav-link {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted2);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.nav-link:hover { border-color: var(--green-border); color: var(--green); }
+
+/* HERO */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 100px 40px 80px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.hero-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--green);
+  letter-spacing: 0.12em;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-tag::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--green-border);
+}
+.hero h1 {
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 900;
+  font-size: clamp(38px, 7vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 32px;
+}
+.hero h1 .accent { color: var(--green); }
+.hero h1 .outline {
+  -webkit-text-stroke: 1px rgba(232,237,242,0.3);
+  color: transparent;
+}
+.hero-sub {
+  font-size: 17px;
+  color: var(--muted2);
+  max-width: 520px;
+  margin-bottom: 44px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-green {
+  display: inline-block;
+  background: var(--green);
+  color: var(--black);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 14px 28px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-green:hover { background: var(--green2); transform: translateY(-1px); }
+.btn-outline {
+  display: inline-block;
+  border: 1px solid var(--green-border);
+  color: var(--green);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 13px 28px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-outline:hover { background: var(--green-dim); border-color: var(--green); }
+
+/* TICKER */
+.ticker {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--green-dim);
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-flex;
+  gap: 48px;
+  animation: ticker 20s linear infinite;
+}
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-item {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--green);
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+.ticker-item::after { content: '//'; color: var(--muted); }
+
+/* MAIN */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 72px 40px;
+}
+
+/* SECTION HEADER */
+.sec-head { margin-bottom: 40px; }
+.sec-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+h2 {
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 900;
+  font-size: clamp(26px, 4vw, 42px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+.sec-desc { color: var(--muted2); font-weight: 300; max-width: 600px; }
+a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: #fff; }
+p { color: var(--muted2); font-weight: 300; margin-bottom: 14px; }
+p:last-child { margin-bottom: 0; }
+
+/* HR */
+hr { border: none; border-top: 1px solid var(--border); margin: 72px 0; }
+
+/* TEST CARDS GRID */
+.test-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 36px;
+}
+.test-card {
+  background: var(--black2);
+  padding: 32px 28px;
+  position: relative;
+  transition: background 0.2s;
+}
+.test-card:hover { background: var(--green-dim); }
+.test-card::before {
+  content: attr(data-num);
+  position: absolute;
+  top: 20px; right: 24px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+.test-icon {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--green);
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+  display: block;
+}
+.test-title {
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.test-body { font-size: 13px; color: var(--muted2); line-height: 1.6; font-weight: 300; }
+
+/* RESULTS TABLE */
+.table-wrap { overflow-x: auto; margin-top: 36px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 520px; }
+th {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--green-border);
+  background: var(--green-dim);
+}
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted2);
+  font-weight: 300;
+  vertical-align: top;
+}
+tr:hover td { background: var(--card); color: var(--white); }
+.status-pass {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: rgba(0,255,135,0.1);
+  color: var(--green);
+  letter-spacing: 0.06em;
+}
+.status-fail {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: rgba(255,60,60,0.1);
+  color: #ff6060;
+  letter-spacing: 0.06em;
+}
+.status-warn {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: rgba(255,180,0,0.1);
+  color: #ffb400;
+  letter-spacing: 0.06em;
+}
+
+/* FREQ TABLE */
+.freq-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 36px; }
+.freq-table th {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--green-border);
+  background: var(--green-dim);
+}
+.freq-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted2);
+  font-weight: 300;
+  vertical-align: top;
+}
+.freq-table tr:hover td { background: var(--card); }
+.freq-val {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: var(--green);
+}
+
+/* STEPS */
+.steps { margin-top: 36px; display: flex; flex-direction: column; gap: 0; }
+.step-row {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-bottom: none;
+}
+.step-row:first-child { border-radius: 4px 4px 0 0; }
+.step-row:last-child { border-bottom: 1px solid var(--border); border-radius: 0 0 4px 4px; }
+.step-row:hover { background: var(--green-dim); }
+.step-num-col {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: var(--green);
+  min-width: 56px;
+  padding: 20px 0 20px 24px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  padding-top: 22px;
+}
+.step-content { padding: 20px 24px; }
+.step-head {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.step-body { font-size: 13px; color: var(--muted2); font-weight: 300; line-height: 1.6; }
+
+/* CALLOUT */
+.callout {
+  margin-top: 36px;
+  border: 1px solid var(--green-border);
+  border-radius: 4px;
+  background: var(--green-dim);
+  padding: 36px 32px;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.callout-text { flex: 1; min-width: 200px; }
+.callout h3 {
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.callout p { font-size: 14px; margin-bottom: 0; }
+
+/* RELATED */
+.related-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 36px;
+}
+@media (max-width: 540px) { .related-grid { grid-template-columns: 1fr; } }
+.related-card {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px 22px;
+  text-decoration: none;
+  display: block;
+  transition: all 0.2s;
+  background: var(--black2);
+}
+.related-card:hover { border-color: var(--green-border); background: var(--green-dim); }
+.related-card-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 8px;
+  display: block;
+}
+.related-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.4;
+  text-decoration: none;
+}
+.related-card-url {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 8px;
+  display: block;
+  letter-spacing: 0.04em;
+}
+
+/* FOOTER */
+footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  background: var(--black2);
+  padding: 40px;
+  text-align: center;
+}
+.footer-brand {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--green);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 8px;
+}
+footer p { font-size: 12px; color: var(--muted); margin-bottom: 0; }
+footer a { color: var(--muted2); }
+
+@media (max-width: 600px) {
+  .hero { padding: 60px 24px 48px; }
+  main { padding: 48px 24px; }
+  nav { padding: 0 24px; }
+  footer { padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://fixmyspeakercleaner.net" class="nav-brand" rel="dofollow">// FIXMYSPEAKERCLEANER.NET</a>
+  <a href="https://fixmyspeakercleaner.net" class="nav-link" rel="dofollow">RUN TEST →</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">PHONE SPEAKER SOUND TEST GUIDE</div>
+  <h1>
+    Is Your<br>
+    <span class="accent">Speaker</span><br>
+    <span class="outline">Working?</span>
+  </h1>
+  <p class="hero-sub">Left channel silent. Right channel distorted. Bass missing. Stereo imbalanced. This guide teaches you how to diagnose every speaker problem with a proper sound test — before you try to fix anything.</p>
+  <div class="hero-btns">
+    <a href="https://fixmyspeakercleaner.net" class="btn-green" rel="dofollow">fixmyspeakercleaner.net →</a>
+    <a href="https://fixmyspeakercleaner.net/sound-test/" class="btn-outline" rel="dofollow">audio test →</a>
+    <a href="https://fix-my-speaker-tool.netlify.app/" class="btn-outline" rel="dofollow">Speaker Cleaner Diagnosis Guide →</a>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">LEFT CHANNEL TEST</span>
+    <span class="ticker-item">RIGHT CHANNEL TEST</span>
+    <span class="ticker-item">STEREO BALANCE</span>
+    <span class="ticker-item">BASS RESPONSE</span>
+    <span class="ticker-item">TREBLE RESPONSE</span>
+    <span class="ticker-item">165HZ WATER EJECTION</span>
+    <span class="ticker-item">FREQUENCY SWEEP</span>
+    <span class="ticker-item">SPEAKER CLEANER</span>
+    <span class="ticker-item">LEFT CHANNEL TEST</span>
+    <span class="ticker-item">RIGHT CHANNEL TEST</span>
+    <span class="ticker-item">STEREO BALANCE</span>
+    <span class="ticker-item">BASS RESPONSE</span>
+    <span class="ticker-item">TREBLE RESPONSE</span>
+    <span class="ticker-item">165HZ WATER EJECTION</span>
+    <span class="ticker-item">FREQUENCY SWEEP</span>
+    <span class="ticker-item">SPEAKER CLEANER</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- WHY TEST FIRST -->
+  <div class="sec-head">
+    <span class="sec-tag">// 01 — WHY TEST</span>
+    <h2>Test First. Fix Second.</h2>
+    <p class="sec-desc">Most people skip the diagnosis and go straight to a fix. This is why they fail. A proper speaker sound test tells you exactly what is broken, where it is broken, and which fix to apply. Without a test you are guessing.</p>
+  </div>
+
+  <div class="test-grid">
+    <div class="test-card" data-num="01">
+      <span class="test-icon">[ L ] ←</span>
+      <div class="test-title">Left Channel Test</div>
+      <div class="test-body">Plays audio exclusively through the left speaker. Identifies whether one side is completely silent, muffled, or producing distorted output compared to the other channel.</div>
+    </div>
+    <div class="test-card" data-num="02">
+      <span class="test-icon">→ [ R ]</span>
+      <div class="test-title">Right Channel Test</div>
+      <div class="test-body">Plays audio exclusively through the right speaker. Stereo phones with two speakers often have one side more exposed to water or dust than the other.</div>
+    </div>
+    <div class="test-card" data-num="03">
+      <span class="test-icon">[ L = R ]</span>
+      <div class="test-title">Stereo Balance Test</div>
+      <div class="test-body">Plays equal audio through both channels and pans from left to right. Reveals imbalance between channels caused by partial blockage on one side.</div>
+    </div>
+    <div class="test-card" data-num="04">
+      <span class="test-icon">~~~ 60Hz</span>
+      <div class="test-title">Bass Response Test</div>
+      <div class="test-body">Tests low frequency reproduction at 40Hz, 60Hz and 100Hz. Distorted or absent bass usually indicates water in the speaker chamber or a partially blocked diaphragm.</div>
+    </div>
+    <div class="test-card" data-num="05">
+      <span class="test-icon">^^^ 8kHz</span>
+      <div class="test-title">Treble Response Test</div>
+      <div class="test-body">Tests high frequency reproduction at 4kHz, 8kHz and 12kHz. Missing treble indicates mesh blockage at the outer grille layer. Usually easiest to clear with vibration mode.</div>
+    </div>
+    <div class="test-card" data-num="06">
+      <span class="test-icon">20→20k Hz</span>
+      <div class="test-title">Full Sweep Test</div>
+      <div class="test-body">Sweeps the entire audible frequency range from 20Hz to 20kHz. Reveals which specific frequency range is affected and narrows down the exact type and location of blockage.</div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- RESULTS GUIDE -->
+  <div class="sec-head">
+    <span class="sec-tag">// 02 — READ YOUR RESULTS</span>
+    <h2>What Your Test Results Mean</h2>
+    <p class="sec-desc">Each test result pattern points to a specific problem. Match what you heard during the test to the table below to identify your issue precisely.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>What You Heard</th>
+        <th>Test Failed</th>
+        <th>Diagnosis</th>
+        <th>Status</th>
+        <th>Next Step</th>
+      </tr>
+      <tr>
+        <td>Left side silent, right normal</td>
+        <td>Left channel</td>
+        <td>Water or dust blocking left speaker only</td>
+        <td><span class="status-fail">BLOCKED</span></td>
+        <td>Sound Mode — left speaker facing down</td>
+      </tr>
+      <tr>
+        <td>Both sides muffled equally</td>
+        <td>Both channels</td>
+        <td>Water behind main diaphragm</td>
+        <td><span class="status-fail">WATER</span></td>
+        <td>Sound Mode 165Hz — 2 cycles</td>
+      </tr>
+      <tr>
+        <td>Bass sounds blown or rattling</td>
+        <td>Bass response</td>
+        <td>Water + debris compound blockage</td>
+        <td><span class="status-fail">DEBRIS</span></td>
+        <td>Deep Clean Mode — 3 cycles</td>
+      </tr>
+      <tr>
+        <td>Treble weak, bass normal</td>
+        <td>Treble response</td>
+        <td>Outer grille dust blockage</td>
+        <td><span class="status-warn">DUST</span></td>
+        <td>Vibration Mode — 2 cycles</td>
+      </tr>
+      <tr>
+        <td>Right louder than left</td>
+        <td>Stereo balance</td>
+        <td>Partial left channel blockage</td>
+        <td><span class="status-warn">PARTIAL</span></td>
+        <td>Sound Mode on weaker side first</td>
+      </tr>
+      <tr>
+        <td>Crackling on high frequencies</td>
+        <td>Treble + sweep</td>
+        <td>Debris on diaphragm surface</td>
+        <td><span class="status-warn">DEBRIS</span></td>
+        <td>Deep Clean Mode — sweep</td>
+      </tr>
+      <tr>
+        <td>All tests pass clearly</td>
+        <td>None</td>
+        <td>Speaker hardware is undamaged</td>
+        <td><span class="status-pass">HEALTHY</span></td>
+        <td>Run monthly maintenance clean</td>
+      </tr>
+      <tr>
+        <td>No output on any test</td>
+        <td>All channels</td>
+        <td>Heavy water intrusion or hardware failure</td>
+        <td><span class="status-fail">CRITICAL</span></td>
+        <td>Sound Mode ×5 then technician if no change</td>
+      </tr>
+    </table>
+  </div>
+
+  <hr>
+
+  <!-- FREQUENCY GUIDE -->
+  <div class="sec-head">
+    <span class="sec-tag">// 03 — FREQUENCY REFERENCE</span>
+    <h2>Frequency Response — What Each Range Tells You</h2>
+    <p class="sec-desc">Different frequency ranges reveal different problems. Understanding which Hz range sounds wrong tells you exactly where the blockage is inside the speaker chamber.</p>
+  </div>
+
+  <table class="freq-table">
+    <tr>
+      <th>Frequency</th>
+      <th>Range Type</th>
+      <th>Sounds Like When Blocked</th>
+      <th>Cause</th>
+      <th>Fix</th>
+    </tr>
+    <tr><td><span class="freq-val">20 – 80Hz</span></td><td>Sub-bass</td><td>Missing low end, thin sound</td><td>Water in chamber</td><td>Sound Mode 165Hz</td></tr>
+    <tr><td><span class="freq-val">80 – 165Hz</span></td><td>Bass</td><td>Rattling, blown-out bass</td><td>Water + debris</td><td>Sound Mode then Deep Clean</td></tr>
+    <tr><td><span class="freq-val">165Hz</span></td><td>Ejection tone</td><td>Muffled, underwater sound</td><td>Trapped water</td><td>Sound Mode — this frequency</td></tr>
+    <tr><td><span class="freq-val">200 – 800Hz</span></td><td>Low-mid</td><td>Vocals sound distant or hollow</td><td>Partial moisture</td><td>Sound Mode 1-2 cycles</td></tr>
+    <tr><td><span class="freq-val">800Hz – 3kHz</span></td><td>Mid</td><td>Speech unclear, muffled calls</td><td>Dust on diaphragm</td><td>Vibration Mode</td></tr>
+    <tr><td><span class="freq-val">3kHz – 8kHz</span></td><td>Presence</td><td>Harsh or completely absent treble</td><td>Grille blockage</td><td>Vibration Mode</td></tr>
+    <tr><td><span class="freq-val">8kHz – 20kHz</span></td><td>Air/brilliance</td><td>Dull, lifeless high end</td><td>Surface dust on mesh</td><td>Vibration then Deep Clean</td></tr>
+    <tr><td><span class="freq-val">20Hz – 20kHz</span></td><td>Full sweep</td><td>Multiple frequency issues</td><td>Compound blockage</td><td>Deep Clean Mode full sweep</td></tr>
+  </table>
+
+  <hr>
+
+  <!-- HOW TO RUN A TEST -->
+  <div class="sec-head">
+    <span class="sec-tag">// 04 — HOW TO TEST</span>
+    <h2>How to Run a Proper Speaker Sound Test</h2>
+    <p class="sec-desc">A sound test only gives accurate results if you run it correctly. Small mistakes in setup give false results and lead to the wrong fix.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step-row">
+      <div class="step-num-col">01</div>
+      <div class="step-content">
+        <div class="step-head">Remove your phone case</div>
+        <div class="step-body">Phone cases partially cover the speaker grille and dampen sound output. Testing with a case on gives inaccurate results — especially for left/right balance tests.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num-col">02</div>
+      <div class="step-content">
+        <div class="step-head">Set volume to 80% — not maximum</div>
+        <div class="step-body">Testing at full volume can mask distortion by overpowering it. 80% gives a clearer picture of how the speaker actually reproduces audio across frequencies.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num-col">03</div>
+      <div class="step-content">
+        <div class="step-head">Test in a quiet room</div>
+        <div class="step-body">Background noise covers up subtle distortion and channel imbalance. A quiet environment lets you hear exactly what the speaker is producing without interference.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num-col">04</div>
+      <div class="step-content">
+        <div class="step-head">Hold the phone at arm's length</div>
+        <div class="step-body">Holding the phone too close to your ear triggers proximity effect — your hand covering part of the grille also affects output. Arm's length gives a neutral acoustic reading.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num-col">05</div>
+      <div class="step-content">
+        <div class="step-head">Run each test twice</div>
+        <div class="step-body">Run left channel, right channel and bass tests twice each. A one-time crackle could be interference. Consistent crackling or silence across two runs confirms the problem.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num-col">06</div>
+      <div class="step-content">
+        <div class="step-head">Note which test failed and apply the matching fix</div>
+        <div class="step-body">Use the results table above to match your failure to the correct fix. Run an <a href="https://fixmyspeakercleaner.net/sound-test/" rel="dofollow">audio test</a> to confirm your diagnosis, then open <a href="https://fixmyspeakercleaner.net" rel="dofollow">fixmyspeakercleaner.net</a> and run the recommended cleaning mode.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- CTA -->
+  <div class="callout">
+    <div class="callout-text">
+      <h3>Speaker tested. Problem identified. Now fix it.</h3>
+      <p>Open <a href="https://fixmyspeakercleaner.net" rel="dofollow">fixmyspeakercleaner.net</a> and run the cleaning mode that matches your test result. Free, browser-based, no app needed.</p>
+    </div>
+    <a href="https://fixmyspeakercleaner.net" class="btn-green" rel="dofollow">fixmyspeakercleaner.net →</a>
+  </div>
+
+  <hr>
+
+  <!-- RELATED -->
+  <div class="sec-head">
+    <span class="sec-tag">// 05 — RELATED RESOURCES</span>
+    <h2>More Speaker Guides</h2>
+  </div>
+
+  <div class="related-grid">
+    <a href="https://fix-my-speaker-tool.netlify.app/" class="related-card" rel="dofollow">
+      <span class="related-card-tag">// DIAGNOSIS GUIDE</span>
+      <span class="related-card-title">Speaker Cleaner — Complete Symptom & Fix Diagnosis Guide</span>
+      <span class="related-card-url">fix-my-speaker-tool.netlify.app</span>
+    </a>
+    <a href="https://fixmyspeakercleaner.net" class="related-card" rel="dofollow">
+      <span class="related-card-tag">// FREE TOOL</span>
+      <span class="related-card-title">Free Online Speaker Cleaner — Water & Dust Removal in 3 Minutes</span>
+      <span class="related-card-url">fixmyspeakercleaner.net</span>
+    </a>
+    <a href="https://fixmyspeakercleaner.net/sound-test/" class="related-card" rel="dofollow">
+      <span class="related-card-tag">// AUDIO TEST</span>
+      <span class="related-card-title">Free Audio Test — Check Left, Right & Stereo Speaker Output Online</span>
+      <span class="related-card-url">fixmyspeakercleaner.net/sound-test</span>
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <a href="https://fixmyspeakercleaner.net" class="footer-brand" rel="dofollow">// FIXMYSPEAKERCLEANER.NET</a>
+  <p>Free phone speaker sound test and cleaning resource.</p>
+  <p style="margin-top:6px;">Also see: <a href="https://fix-my-speaker-tool.netlify.app/" rel="dofollow">speaker cleaner diagnosis guide</a></p>
+</footer>
+
+</body>
+</html>
